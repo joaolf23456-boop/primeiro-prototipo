@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrostTech Refrigeração | Instalação, Manutenção e Peças</title>
+
+  <style>
+    :root {
+      --azul-primario: #0a4dff;
+      --azul-escuro: #0a1a3d;
+      --azul-claro: #e9f2ff;
+      --branco: #ffffff;
+      --cinza-texto: #4b5563;
+      --cinza-borda: #d1d5db;
+      --radius: 14px;
+      --shadow-card: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      padding: 0;
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    }
+
+    body {
+      background-color: var(--branco);
+      color: var(--cinza-texto);
+      line-height: 1.4;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ---------- CONTAINERS GERAIS ---------- */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+    }
+
+    @media (min-width: 768px) {
+      section {
+        padding: 5rem 0;
+      }
+    }
+
+    h1, h2, h3 {
+      color: var(--azul-escuro);
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      font-size: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      h2 { font-size: 2rem; }
+      h3 { font-size: 1.125rem; }
+    }
+
+    p {
+      font-size: 0.95rem;
+      color: var(--cinza-texto);
+    }
+
+    @media (min-width: 768px) {
+      p { font-size: 1rem; }
+    }
+
+    /* ---------- BOTÕES ---------- */
+    .btn {
+      display: inline-block;
+      background-color: var(--azul-primario);
+      color: var(--branco);
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.9rem 1.2rem;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      transition: all 0.15s linear;
+      box-shadow: 0 14px 28px rgba(10, 77, 255, 0.25);
+      border: 0;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      filter: brightness(0.9);
+    }
+
+    .btn-outline {
+      background-color: var(--branco);
+      color: var(--azul-primario);
+      border: 2px solid var(--azul-primario);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.05);
+    }
+
+    .btn-fullwidth {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* =========================================================
+       NAVBAR / HEADER FIXO
+       ========================================================= */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: var(--branco);
+      border-bottom: 1px solid var(--cinza-borda);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--azul-escuro);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--azul-primario);
+      font-weight: 500;
+    }
+
+    /* menu desktop */
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--azul-escuro);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--azul-primario);
+    }
+
+    /* botão whats desktop */
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    /* hambúrguer (mobile) */
+    .burger {
+      width: 32px;
+      height: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .burger span {
+      display: block;
+      height: 3px;
+      border-radius: 999px;
+      background-color: var(--azul-escuro);
+      transition: 0.2s;
+    }
+
+    /* menu mobile dropdown */
+    .mobile-menu {
+      display: none;
+      background-color: var(--branco);
+      border-top: 1px solid var(--cinza-borda);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+    }
+
+    .mobile-menu-inner {
+      padding: 1rem 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .mobile-menu-inner a {
+      text-decoration: none;
+      color: var(--azul-escuro);
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .mobile-menu-inner a:hover {
+      color: var(--azul-primario);
+    }
+
+    @media (min-width: 768px) {
+      .burger {
+        display: none;
+      }
+
+      .nav-links {
+        display: flex;
+      }
+
+      .nav-cta-desktop {
+        display: block;
+      }
+
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    /* =========================================================
+       HERO
+       ========================================================= */
+    .hero {
+      /* fundo "ar frio": gradiente azul -> branco */
+      background: radial-gradient(circle at 20% 20%, rgba(10,77,255,0.12) 0%, rgba(255,255,255,0) 60%),
+                  linear-gradient(135deg, #0a1a3d 0%, #0a4dff 60%, #ffffff 100%);
+      color: var(--branco);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      /* overlay de "névoa fria" suave */
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 70% 30%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 60%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 2rem;
+      align-items: center;
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-inner {
+        grid-template-columns: 1fr 1fr;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+    }
+
+    .hero-text h1 {
+      color: var(--branco);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-text p {
+      color: var(--branco);
+      font-size: 1rem;
+      max-width: 32rem;
+      line-height: 1.5;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .hero-badges {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-top: 2rem;
+      max-width: 32rem;
+    }
+
+    .badge {
+      background-color: rgba(255,255,255,0.12);
+      color: var(--branco);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.3;
+      backdrop-filter: blur(4px);
+    }
+
+    /* imagem hero simulada */
+    .hero-image-box {
+      background-color: var(--branco);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-image-box small {
+      color: var(--cinza-texto);
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    /* =========================================================
+       SOBRE
+       ========================================================= */
+    .sobre-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .sobre-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .sobre-box {
+      background-color: var(--azul-claro);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--cinza-borda);
+    }
+
+    .sobre-diferenciais {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 480px) {
+      .sobre-diferenciais {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+
+    .diferencial-card {
+      background-color: var(--branco);
+      border-radius: var(--radius);
+      padding: 1rem;
+      border: 1px solid var(--cinza-borda);
+      box-shadow: var(--shadow-card);
+    }
+
+    .diferencial-titulo {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--azul-escuro);
+      margin-bottom: 0.25rem;
+    }
+
+    .diferencial-desc {
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+
+    /* =========================================================
+       SERVIÇOS
+       ========================================================= */
+    .servicos-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .servicos-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .servicos-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+      }
+    }
+
+    .servico-card {
+      background-color: var(--branco);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.25rem 1rem;
+      border: 1px solid var(--cinza-borda);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .servico-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: var(--azul-claro);
+      border: 1px solid var(--azul-primario);
+      color: var(--azul-primario);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       CATÁLOGO DE PEÇAS
+       ========================================================= */
+    .catalogo-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+
+    .catalogo-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 480px) {
+      .catalogo-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+    }
+    @media (min-width: 1024px) {
+      .catalogo-grid {
+        grid-template-columns: repeat(4, minmax(0,1fr));
+      }
+    }
+
+    .peca-card {
+      background-color: var(--branco);
+      border-radius: var(--radius);
+      border: 1px solid var(--cinza-borda);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .peca-img {
+      background-color: var(--azul-claro);
+      border-bottom: 1px solid var(--cinza-borda);
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--azul-escuro);
+      font-weight: 500;
+    }
+
+    .peca-body {
+      padding: 1rem 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex-grow: 1;
+    }
+
+    .peca-nome {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--azul-escuro);
+      line-height: 1.3;
+    }
+
+    .peca-info {
+      font-size: 0.8rem;
+      color: var(--cinza-texto);
+      line-height: 1.4;
+    }
+
+    .catalogo-footer-msg {
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+      color: var(--cinza-texto);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       DEPOIMENTOS
+       ========================================================= */
+    .depo-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .depo-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+      }
+    }
+
+    .depo-card {
+      background-color: var(--branco);
+      border-radius: var(--radius);
+      border: 1px solid var(--cinza-borda);
+      box-shadow: var(--shadow-card);
+      padding: 1rem 1.25rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--cinza-texto);
+    }
+
+    .depo-nome {
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--azul-escuro);
+    }
+
+    /* =========================================================
+       CONTATO
+       ========================================================= */
+    .contato-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .contato-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .contato-box {
+      background-color: var(--branco);
+      border: 1px solid var(--cinza-borda);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      padding: 1.5rem;
+    }
+
+    .contato-info {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--cinza-texto);
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--azul-escuro);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border-radius: var(--radius);
+      border: 1px solid var(--cinza-borda);
+      padding: 0.8rem 0.9rem;
+      font-size: 0.9rem;
+      outline: none;
+      color: var(--azul-escuro);
+      background-color: var(--branco);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.04);
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--azul-primario);
+      box-shadow: 0 0 0 3px rgba(10,77,255,0.2);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* =========================================================
+       RODAPÉ
+       ========================================================= */
+    footer {
+      background-color: var(--azul-escuro);
+      color: var(--branco);
+      padding: 3rem 0 2rem;
+      margin-top: 4rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+      }
+    }
+
+    .footer-col h3 {
+      color: var(--branco);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-col p,
+    .footer-links a {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      padding-top: 1.5rem;
+      margin-top: 2rem;
+      line-height: 1.4;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ====================== NAVBAR ====================== -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-title">FrostTech Refrigeração</span>
+        <span class="brand-sub">Ar gelado. Serviço sério.</span>
+      </div>
+
+      <!-- Links desktop -->
+      <nav class="nav-links">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <!-- CTA desktop -->
+      <div class="nav-cta-desktop">
+        <a class="btn" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener noreferrer">
+          Chamar no WhatsApp
+        </a>
+      </div>
+
+      <!-- menu mobile -->
+      <div class="burger" id="burgerBtn" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <!-- dropdown mobile -->
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="mobile-menu-inner">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#contato">Contato</a>
+
+        <a class="btn btn-fullwidth" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener noreferrer">
+          WhatsApp agora
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================== HERO ====================== -->
+  <section class="hero" id="inicio">
+    <div class="container hero-inner">
+
+      <!-- Texto principal -->
+      <div class="hero-text">
+        <h1>
+          Instalação, manutenção e peças de refrigeração com qualidade profissional
+        </h1>
+        <p>
+          Conforto térmico e confiabilidade para o seu negócio e sua casa.
+          FrostTech Refrigeração atende residencial e comercial em [SUA CIDADE].
+          Atendimento rápido, técnico certificado e garantia.
+        </p>
+
+        <div class="hero-buttons">
+          <a class="btn" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener noreferrer">
+            Solicitar visita técnica
+          </a>
+          <a class="btn btn-outline" href="#catalogo">
+            Ver catálogo de peças
+          </a>
+        </div>
+
+        <div class="hero-badges">
+          <div class="badge">
+            ✅ Técnicos certificados
+          </div>
+          <div class="badge">
+            🧊 Ar-condicionado Split
+          </div>
+          <div class="badge">
+            🧰 Câmara fria comercial
+          </div>
+          <div class="badge">
+            🕒 Suporte rápido
+          </div>
+        </div>
+      </div>
+
+      <!-- Imagem / mock -->
+      <div class="hero-image-box">
+        <small>
+          [Imagem ilustrativa de um técnico instalando ar-condicionado split
+          em ambiente comercial. Use foto profissional com uniforme azul/branco.]
+        </small>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SOBRE ====================== -->
+  <section id="sobre">
+    <div class="container sobre-grid">
+      <div class="sobre-box">
+        <h2>Quem somos</h2>
+        <p>
+          Somos a FrostTech Refrigeração, especializada em instalação,
+          manutenção e fornecimento de peças para sistemas de refrigeração e
+          ar-condicionado. Atuamos em residências, comércios e indústrias.
+        </p>
+        <p style="margin-top: 0.75rem;">
+          Nossa missão é manter seu ambiente climatizado com segurança,
+          eficiência energética e custo justo.
+        </p>
+      </div>
+
+      <div>
+        <h2>Diferenciais</h2>
+
+        <div class="sobre-diferenciais">
+          <div class="diferencial-card">
+            <div class="diferencial-titulo">Atendimento Rápido</div>
+            <div class="diferencial-desc">
+              Agendamento ágil e suporte emergencial para evitar parada do seu negócio.
+            </div>
+          </div>
+
+          <div class="diferencial-card">
+            <div class="diferencial-titulo">Técnicos Certificados</div>
+            <div class="diferencial-desc">
+              Equipe treinada para trabalhar com splits, câmara fria e refrigeração comercial.
+            </div>
+          </div>
+
+          <div class="diferencial-card">
+            <div class="diferencial-titulo">Garantia Real</div>
+            <div class="diferencial-desc">
+              Peças com procedência e serviço com nota e cobertura.
+            </div>
+          </div>
+
+          <div class="diferencial-card">
+            <div class="diferencial-titulo">Suporte Pós-Serviço</div>
+            <div class="diferencial-desc">
+              A gente não some depois do conserto. Acompanhamos o resultado.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== SERVIÇOS ====================== -->
+  <section id="servicos">
+    <div class="container">
+      <h2>Serviços</h2>
+      <p style="max-width: 700px; margin-top: 0.5rem; margin-bottom: 2rem;">
+        Fazemos instalação, manutenção preventiva e corretiva, limpeza e
+        higienização de sistemas de refrigeração. Atendimento residencial,
+        comercial e industrial.
+      </p>
+
+      <div class="servicos-grid">
+        <div class="servico-card">
+          <div class="servico-icon">🧊</div>
+          <h3>Instalação de Ar-Condicionado Split</h3>
+          <p>Instalação limpa, nivelada e com teste de vazamento para máximo desempenho.</p>
+        </div>
+
+        <div class="servico-card">
+          <div class="servico-icon">🧼</div>
+          <h3>Limpeza e Higienização</h3>
+          <p>Elimina mofo, melhora o ar e reduz consumo de energia.</p>
+        </div>
+
+        <div class="servico-card">
+          <div class="servico-icon">⚙️</div>
+          <h3>Manutenção Corretiva</h3>
+          <p>Diagnóstico rápido e troca de componentes defeituosos.</p>
+        </div>
+
+        <div class="servico-card">
+          <div class="servico-icon">❄️</div>
+          <h3>Projeto de Câmara Fria</h3>
+          <p>Montagem, vedação, controle de temperatura e manutenção preventiva.</p>
+        </div>
+
+        <div class="servico-card">
+          <div class="servico-icon">🧯</div>
+          <h3>Reparo em Geladeira Comercial</h3>
+          <p>Balções refrigerados, expositores de bebida e freezers.</p>
+        </div>
+
+        <div class="servico-card">
+          <div class="servico-icon">🔄</div>
+          <h3>Recarga de Gás Refrigerante</h3>
+          <p>R410A, R134a e outros. Teste de vazamento incluso.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== CATÁLOGO DE PEÇAS ====================== -->
+  <section id="catalogo">
+    <div class="container">
+      <div class="catalogo-header">
+        <h2>Catálogo de Peças e Componentes</h2>
+        <p>
+          Peças testadas, com procedência e prontas para instalação.
+          Solicite orçamento direto pelo WhatsApp.
+        </p>
+      </div>
+
+      <div class="catalogo-grid">
+
+        <!-- Item 1 -->
+        <div class="peca-card">
+          <div class="peca-img">
+            Compressor para Ar-Condicionado<br/>
+            [Imagem da peça aqui]
+          </div>
+          <div class="peca-body">
+            <div class="peca-nome">Compressor 12.000 BTUs</div>
+            <div class="peca-info">
+              Aplicação: Split inverter<br/>
+              Ref.: CMP-12000INV
+            </div>
+            <a class="btn btn-fullwidth"
+               href="https://wa.me/SEUNUMERO?text=Olá! Quero orçamento do Compressor 12.000 BTUs (Ref. CMP-12000INV)"
+               target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="peca-card">
+          <div class="peca-img">
+            Placa Eletrônica de Comando<br/>
+            [Imagem da peça aqui]
+          </div>
+          <div class="peca-body">
+            <div class="peca-nome">Placa de Controle Split</div>
+            <div class="peca-info">
+              Compatível: LG / Samsung<br/>
+              Ref.: PCB-SPLIT-LGSM
+            </div>
+            <a class="btn btn-fullwidth"
+               href="https://wa.me/SEUNUMERO?text=Olá! Quero orçamento da Placa de Controle Split (Ref. PCB-SPLIT-LGSM)"
+               target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="peca-card">
+          <div class="peca-img">
+            Motor de Ventilador<br/>
+            [Imagem da peça aqui]
+          </div>
+          <div class="peca-body">
+            <div class="peca-nome">Motor Ventilador Unidade Interna</div>
+            <div class="peca-info">
+              Baixo ruído<br/>
+              Ref.: FANINT-220V
+            </div>
+            <a class="btn btn-fullwidth"
+               href="https://wa.me/SEUNUMERO?text=Olá! Quero orçamento do Motor Ventilador Interno (Ref. FANINT-220V)"
+               target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="peca-card">
+          <div class="peca-img">
+            Filtro Secador<br/>
+            [Imagem da peça aqui]
+          </div>
+          <div class="peca-body">
+            <div class="peca-nome">Filtro Secador Universal</div>
+            <div class="peca-info">
+              Para linha de refrigeração<br/>
+              Ref.: DRYFILT-UNIV
+            </div>
+            <a class="btn btn-fullwidth"
+               href="https://wa.me/SEUNUMERO?text=Olá! Quero orçamento do Filtro Secador Universal (Ref. DRYFILT-UNIV)"
+               target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="peca-card">
+          <div class="peca-img">
+            Gás Refrigerante<br/>
+            [Imagem do cilindro aqui]
+          </div>
+          <div class="peca-body">
+            <div class="peca-nome">Gás Refrigerante R410A</div>
+            <div class="peca-info">
+              Cilindro lacrado<br/>
+              Ref.: GAS-R410A
+            </div>
+            <a class="btn btn-fullwidth"
+               href="https://wa.me/SEUNUMERO?text=Olá! Quero orçamento do Gás Refrigerante R410A (Ref. GAS-R410A)"
+               target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="peca-card">
+          <div class="peca-img">
+            Controle Remoto Universal<br/>
+            [Imagem do controle aqui]
+          </div>
+          <div class="peca-body">
+            <div class="peca-nome">Controle Universal A/C</div>
+            <div class="peca-info">
+              Compatível com várias marcas<br/>
+              Ref.: CTRL-UNIV-AC
+            </div>
+            <a class="btn btn-fullwidth"
+               href="https://wa.me/SEUNUMERO?text=Olá! Quero orçamento do Controle Universal A/C (Ref. CTRL-UNIV-AC)"
+               target="_blank" rel="noopener noreferrer">
+              Solicitar orçamento
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="catalogo-footer-msg">
+        Não achou a peça? Envie uma foto da etiqueta técnica ou do componente
+        danificado pelo nosso WhatsApp que a gente encontra pra você.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====================== DEPOIMENTOS ====================== -->
+  <section id="depoimentos">
+    <div class="container">
+      <h2>O que nossos clientes dizem</h2>
+      <p style="max-width: 700px; margin-top: 0.5rem; margin-bottom: 2rem;">
+        Atendimento transparente, serviço limpo e entrega rápida. Veja alguns relatos reais.
+      </p>
+
+      <div class="depo-grid">
+        <div class="depo-card">
+          “Meu restaurante não podia ficar sem a câmara fria.
+          Eles resolveram em poucas horas. Salvou meu estoque.”
+          <div class="depo-nome">– Carlos M., comércio alimentício</div>
+        </div>
+
+        <div class="depo-card">
+          “Limparam meu ar-condicionado e acabou o cheiro ruim.
+          O ar ficou outro, até parece novo.”
+          <div class="depo-nome">– Juliana R., cliente residencial</div>
+        </div>
+
+        <div class="depo-card">
+          “Excelente suporte. Me ajudaram a encontrar
+          a placa certa do meu split sem enrolação.”
+          <div class="depo-nome">– Eduardo T., escritório corporativo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== CONTATO ====================== -->
+  <section id="contato">
+    <div class="container contato-grid">
+      <div class="contato-box">
+        <h2>Fale com a gente</h2>
+        <p class="contato-info" style="margin-top:0.5rem;">
+          Precisa de manutenção urgente ou quer cotar uma peça?
+          Fale direto com um técnico.
+        </p>
+
+        <p class="contato-info" style="margin-top:1rem;">
+          📞 WhatsApp: <strong>(00) 00000-0000</strong><br/>
+          ✉ E-mail: <strong>contato@frosttech.com.br</strong><br/>
+          📍 Atendemos residencial e comercial em <strong>[SUA CIDADE / SUA REGIÃO]</strong><br/>
+          ⏰ Horário: 08h às 22h
+        </p>
+
+        <a class="btn btn-fullwidth" style="margin-top:1rem;"
+           href="https://wa.me/SEUNUMERO"
+           target="_blank" rel="noopener noreferrer">
+          Chamar no WhatsApp agora
+        </a>
+      </div>
+
+      <div class="contato-box">
+        <h2>Solicitar orçamento</h2>
+        <form onsubmit="event.preventDefault(); alert('Mensagem enviada! (exemplo)');">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+          </div>
+
+          <div>
+            <label for="tel">Telefone / WhatsApp</label>
+            <input id="tel" name="tel" type="text" placeholder="(00) 00000-0000" required />
+          </div>
+
+          <div>
+            <label for="tipo">Serviço / Peça que precisa</label>
+            <input id="tipo" name="tipo" type="text" placeholder="Ex: limpeza split / compressor 12.000 BTUs" required />
+          </div>
+
+          <div>
+            <label for="msg">Mensagem</label>
+            <textarea id="msg" name="msg" placeholder="Descreve o problema, marca/modelo do equipamento, etc."></textarea>
+          </div>
+
+          <button class="btn btn-fullwidth" type="submit">
+            Enviar pedido
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== RODAPÉ ====================== -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>FrostTech Refrigeração</h3>
+        <p>
+          Ar gelado. Serviço sério.<br/>
+          Instalação, manutenção e peças para refrigeração comercial e residencial.
+        </p>
+      </div>
+
+      <div class="footer-col footer-links">
+        <h3>Links rápidos</h3>
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#catalogo">Catálogo de Peças</a>
+        <a href="#contato">Contato</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Atendimento</h3>
+        <p>
+          WhatsApp: (00) 00000-0000<br/>
+          E-mail: contato@frosttech.com.br<br/>
+          Região: [SUA CIDADE / SUA REGIÃO]<br/>
+          Horário: 08h às 22h
+        </p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      © 2025 FrostTech Refrigeração – Todos os direitos reservados.
+    </div>
+  </footer>
+
+  <script>
+    // --- Menu mobile (abrir/fechar) ---
+    const burgerBtn = document.getElementById("burgerBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    let mobileOpen = false;
+
+    burgerBtn.addEventListener("click", () => {
+      mobileOpen = !mobileOpen;
+      mobileMenu.style.display = mobileOpen ? "block" : "none";
+
+      // anima hambúrguer (gira em X simples)
+      const spans = burgerBtn.querySelectorAll("span");
+      if (mobileOpen) {
+        spans[0].style.transform = "translateY(9px) rotate(45deg)";
+        spans[1].style.opacity = "0";
+        spans[2].style.transform = "translateY(-9px) rotate(-45deg)";
+      } else {
+        spans[0].style.transform = "";
+        spans[1].style.opacity = "1";
+        spans[2].style.transform = "";
+      }
+    });
+  </script>
+</body>
+</html>
